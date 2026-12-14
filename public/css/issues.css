@@ -1,0 +1,32 @@
+/* Small additions on top of the Minia theme. */
+.auth-body-bg { background: #f8f9fa url('/build/icons/auth-bg.jpg') center / cover fixed; min-height: 100vh; }
+.page-title-box h4 { font-weight: 600; }
+.issue-meta dt { font-weight: 500; color: #6c757d; font-size: .85rem; }
+.issue-meta dd { margin-bottom: .6rem; }
+.comment-internal { border-left: 3px solid #f1b44c; background: #fff8ea; }
+.comment-body { white-space: pre-wrap; }
+.text-truncate-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 991.98px) { .main-content { margin-left: 0 !important; } }
+
+/* Issue filters: one flex row that wraps only when the width runs out. */
+.issue-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; }
+.issue-filters .filter-field { flex: 1 1 130px; min-width: 0; }
+.issue-filters .filter-field-wide { flex: 2 1 180px; }
+.issue-filters .filter-button { flex: 0 0 auto; }
+.issue-filters .filter-button .btn { white-space: nowrap; }
+
+/* Brand logo in the topbar: full wordmark when expanded, icon when collapsed. */
+.navbar-brand-box .logo span.logo-lg { display: block; }
+.navbar-brand-box .logo span.logo-sm { display: none; }
+body[data-sidebar-size=sm] .navbar-brand-box .logo span.logo-lg { display: none; }
+body[data-sidebar-size=sm] .navbar-brand-box .logo span.logo-sm { display: block; }
+
+/* Animate the sidebar collapse/expand. */
+@media (min-width: 992px) {
+    .vertical-menu,
+    .navbar-brand-box,
+    .main-content,
+    .footer {
+        transition: width .3s ease, margin-left .3s ease, left .3s ease;
+    }
+}
